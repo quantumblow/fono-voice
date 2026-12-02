@@ -128,6 +128,8 @@ jobs:
         run: |
           git config --list --show-origin | grep -Ei 'http|credential|url|askpass' || true
           env | grep -Ei '^(GIT|GH_)' || true
+          git ls-remote https://github.com/microsoft/onnxruntime.git refs/tags/v1.24.2 || true
+          curl -sS -o /dev/null -w 'codeload %{http_code}\n'             https://github.com/microsoft/onnxruntime/archive/refs/tags/v1.24.2.tar.gz || true
 
       # Drop the repo-scoped checkout token before the build script clones
       # public onnxruntime anonymously from inside this workspace.
