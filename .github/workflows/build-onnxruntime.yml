@@ -138,6 +138,12 @@ jobs:
           ORT_VERSION: ${{ github.event.inputs.ort_version }}
           OPS_CONFIG: ${{ github.workspace }}/onnxruntime/ops.config
           OUT_DIR: ${{ github.workspace }}/out
+          GIT_TERMINAL_PROMPT: "0"
+          # Force the public onnxruntime clone anonymous even if a credential
+          # header survives in a git config scope we did not clear.
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: http.https://github.com/.extraheader
+          GIT_CONFIG_VALUE_0: ""
         run: sh fono/scripts/build-onnxruntime-minimal.sh
 
       # --- Windows: build.py runs natively, but the .sh merge step is POSIX-
@@ -147,6 +153,10 @@ jobs:
         shell: pwsh
         env:
           ORT_VERSION: ${{ github.event.inputs.ort_version }}
+          GIT_TERMINAL_PROMPT: "0"
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: http.https://github.com/.extraheader
+          GIT_CONFIG_VALUE_0: ""
         run: |
           $ErrorActionPreference = "Stop"
           $src   = "$env:GITHUB_WORKSPACE\ort-src"
