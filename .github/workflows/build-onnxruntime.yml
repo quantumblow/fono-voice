@@ -92,11 +92,16 @@ jobs:
     steps:
       - name: Checkout fono-voice (ops.config + this workflow)
         uses: actions/checkout@v4
+        with:
+          # Do not leave the repo-scoped token as a git http extraheader: the
+          # build script clones public onnxruntime anonymously from inside this
+          # workspace, and that header would make GitHub ask for credentials.
+          persist-credentials: false
 
       - name: Checkout fono (read-only, for the build script)
         env:
           FONO_REF: ${{ github.event.inputs.fono_ref }}
-        run: git clone --depth 1 --branch "$FONO_REF" https://github.com/bogdanr/fono.git fono
+        run: git clone --depth 1 --branch "${{ github.event.inputs.fono_ref }}" https://github.com/bogdanr/fono.git fono
 
       - name: Set up Python
         uses: actions/setup-python@v5
