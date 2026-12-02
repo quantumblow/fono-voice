@@ -94,11 +94,9 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Checkout fono (read-only, for the build script)
-        uses: actions/checkout@v4
-        with:
-          repository: bogdanr/fono
-          ref: ${{ github.event.inputs.fono_ref }}
-          path: fono
+        env:
+          FONO_REF: ${{ github.event.inputs.fono_ref }}
+        run: git clone --depth 1 --branch "$FONO_REF" https://github.com/bogdanr/fono.git fono
 
       - name: Set up Python
         uses: actions/setup-python@v5
