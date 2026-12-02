@@ -1067,12 +1067,12 @@
           "license": "CC0-1.0",
           "files": {
             "model": {
-              "name": "pt_PT-tugão-medium.ort",
+              "name": "pt_PT-tugao-medium.ort",
               "size": 63745280,
               "sha256": "f633f7088f7dd30ee0ce8ec3830c327f669e4b67fc8c8401ee4a57b96ca1993b"
             },
             "config": {
-              "name": "pt_PT-tugão-medium.onnx.json",
+              "name": "pt_PT-tugao-medium.onnx.json",
               "size": 5026,
               "sha256": "fe0918dfc0f1a89264a6eea4afe8e95d8e9fed3cc6c81b5c2f87fcb2b50c7320"
             }
