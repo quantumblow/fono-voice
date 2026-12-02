@@ -123,14 +123,6 @@ jobs:
         if: runner.os == 'macOS'
         run: brew install cmake ninja
 
-      - name: Diagnose git credentials
-        shell: bash
-        run: |
-          git config --list --show-origin | grep -Ei 'http|credential|url|askpass' || true
-          env | grep -Ei '^(GIT|GH_)' || true
-          git ls-remote https://github.com/microsoft/onnxruntime.git refs/tags/v1.24.2 || true
-          curl -sS -o /dev/null -w 'codeload %{http_code}\n'             https://github.com/microsoft/onnxruntime/archive/refs/tags/v1.24.2.tar.gz || true
-
       # Drop the repo-scoped checkout token before the build script clones
       # public onnxruntime anonymously from inside this workspace.
       - name: Drop checkout credentials
@@ -152,7 +144,12 @@ jobs:
           GIT_CONFIG_COUNT: "1"
           GIT_CONFIG_KEY_0: http.https://github.com/.extraheader
           GIT_CONFIG_VALUE_0: ""
-        run: sh fono/scripts/build-onnxruntime-minimal.sh
+        run: |
+          # microsoft/onnxruntime was deleted; the script's default now points
+          # at the surviving mirror in the fono repo. Patch an older fono ref.
+          sed -i 's#https://github.com/microsoft/onnxruntime.git#https://github.com/syntax-syndicate/onnxruntime.git#' \
+            fono/scripts/build-onnxruntime-minimal.sh
+          sh fono/scripts/build-onnxruntime-minimal.sh
 
       # --- Windows: build.py runs natively, but the .sh merge step is POSIX-
       # only, so do the MSVC `lib.exe /OUT` merge here in the workflow. -------
@@ -174,7 +171,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path $out | Out-Null
 
           git clone --depth 1 --branch "v$env:ORT_VERSION" --recurse-submodules --shallow-submodules `
-            https://github.com/microsoft/onnxruntime.git $src
+            https://github.com/syntax-syndicate/onnxruntime.git $src
 
           # --cmake_generator is explicit: on newer runner images the default
           # generator detection fails ("could not find any instance of Visual
