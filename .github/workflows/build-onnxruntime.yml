@@ -123,6 +123,12 @@ jobs:
         if: runner.os == 'macOS'
         run: brew install cmake ninja
 
+      - name: Diagnose git credentials
+        shell: bash
+        run: |
+          git config --list --show-origin | grep -Ei 'http|credential|url|askpass' || true
+          env | grep -Ei '^(GIT|GH_)' || true
+
       # Drop the repo-scoped checkout token before the build script clones
       # public onnxruntime anonymously from inside this workspace.
       - name: Drop checkout credentials
