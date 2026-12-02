@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "description": "Index of pre-converted ONNX Runtime (.ort) voice models hosted by fono-voice. Models are published as GitHub release assets tagged by ONNX Runtime ABI version; this file is the canonical machine-readable catalog. Two engines are indexed: Piper VITS voices (one .ort model + .onnx.json config sidecar each) and Kokoro voices (English; all share one kokoro-v1.0-q8f16.ort model and carry a per-voice 510x256 f32 .style.bin voice pack, byte-identical to the upstream onnx-community/Kokoro-82M-v1.0-ONNX voice tensors). Kokoro entries add a 'gender' field. Per-voice license is taken from the upstream MODEL_CARD (Piper) or the upstream model card (Kokoro is Apache-2.0); check it before commercial use (some Piper voices are non-commercial). A third section, 'speaker_models', indexes ReDimNet2 speaker-verification embedding graphs (redimnet2-b3 default, redimnet2-b6 max tier; PalabraAI, MIT, opset 17, 192-dim embedding) each with a 'frontend' fbank spec and a pending AS-Norm 'cohort' sidecar; these are self-exported from the upstream .pt and require the unioned onnxruntime/ops.config minimal-runtime rebuild.",
+  "description": "Index of pre-converted ONNX Runtime (.ort) voice models hosted by fono-voice. Models are published as GitHub release assets tagged by ONNX Runtime ABI version; this file is the canonical machine-readable catalog. Two engines are indexed: Piper VITS voices (one .ort model + .onnx.json config sidecar each) and Kokoro voices (English v1.0 and Chinese v1.1-zh; each family shares one model and carries a per-voice 510x256 f32 .style.bin voice pack, byte-identical to the upstream onnx-community/Kokoro-82M-v1.0-ONNX voice tensors). Kokoro entries add a 'gender' field. Per-voice license is taken from the upstream MODEL_CARD (Piper) or the upstream model card (Kokoro is Apache-2.0); check it before commercial use (some Piper voices are non-commercial). A third section, 'speaker_models', indexes ReDimNet2 speaker-verification embedding graphs (redimnet2-b3 default, redimnet2-b6 max tier; PalabraAI, MIT, opset 17, 192-dim embedding) each with a 'frontend' fbank spec and a pending AS-Norm 'cohort' sidecar; these are self-exported from the upstream .pt and require the unioned onnxruntime/ops.config minimal-runtime rebuild.",
   "repo": "bogdanr/fono-voice",
   "asset_url_template": "https://github.com/bogdanr/fono-voice/releases/download/{release_tag}/{file}",
   "pinyin": {
@@ -1472,6 +1472,192 @@
             "onnx_url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/zh/zh_CN/chaowen/medium/zh_CN-chaowen-medium.onnx",
             "onnx_sha256": "820d64ac16048fbcf38dd0823d37fab5f5e0c2bd71b01ca5a50f553fac19e746",
             "dataset_url": "https://github.com/OHF-Voice/voice-datasets"
+          }
+        },
+        {
+          "name": "zf_074",
+          "engine": "kokoro",
+          "language": "zh",
+          "language_name": "Chinese",
+          "locale": "zh_CN",
+          "gender": "female",
+          "quality": "high",
+          "sample_rate": 24000,
+          "num_speakers": 1,
+          "phoneme_type": "pinyin-zhuyin",
+          "license": "Apache-2.0",
+          "files": {
+            "model": {
+              "name": "kokoro-v1.1-zh-int8.ort",
+              "size": 119691896,
+              "sha256": "cee392c420133f9ccb13f1ba34724dc9ab736a5102c3f87e8a9d8a4d3dbe3211"
+            },
+            "style": {
+              "name": "zf_074.style.bin",
+              "size": 522240,
+              "sha256": "8e6726977c7494dfd567c580963630834c0971f66111e06c9467e6f7d912ea1e"
+            }
+          },
+          "source": {
+            "upstream": "hexgrad/Kokoro-82M-v1.1-zh",
+            "model_repo": "onnx-community/Kokoro-82M-v1.1-zh-ONNX",
+            "style_url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.1-zh-ONNX/resolve/main/voices/zf_074.bin",
+            "dataset": "LongMaoData (granted permissively for this model)"
+          }
+        },
+        {
+          "name": "zf_048",
+          "engine": "kokoro",
+          "language": "zh",
+          "language_name": "Chinese",
+          "locale": "zh_CN",
+          "gender": "female",
+          "quality": "high",
+          "sample_rate": 24000,
+          "num_speakers": 1,
+          "phoneme_type": "pinyin-zhuyin",
+          "license": "Apache-2.0",
+          "files": {
+            "model": {
+              "name": "kokoro-v1.1-zh-int8.ort",
+              "size": 119691896,
+              "sha256": "cee392c420133f9ccb13f1ba34724dc9ab736a5102c3f87e8a9d8a4d3dbe3211"
+            },
+            "style": {
+              "name": "zf_048.style.bin",
+              "size": 522240,
+              "sha256": "24e0aa66d1cb264e86adac5ea143f7fb0a9672a8b237ba1ad017aacc1fb0290a"
+            }
+          },
+          "source": {
+            "upstream": "hexgrad/Kokoro-82M-v1.1-zh",
+            "model_repo": "onnx-community/Kokoro-82M-v1.1-zh-ONNX",
+            "style_url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.1-zh-ONNX/resolve/main/voices/zf_048.bin",
+            "dataset": "LongMaoData (granted permissively for this model)"
+          }
+        },
+        {
+          "name": "zf_088",
+          "engine": "kokoro",
+          "language": "zh",
+          "language_name": "Chinese",
+          "locale": "zh_CN",
+          "gender": "female",
+          "quality": "high",
+          "sample_rate": 24000,
+          "num_speakers": 1,
+          "phoneme_type": "pinyin-zhuyin",
+          "license": "Apache-2.0",
+          "files": {
+            "model": {
+              "name": "kokoro-v1.1-zh-int8.ort",
+              "size": 119691896,
+              "sha256": "cee392c420133f9ccb13f1ba34724dc9ab736a5102c3f87e8a9d8a4d3dbe3211"
+            },
+            "style": {
+              "name": "zf_088.style.bin",
+              "size": 522240,
+              "sha256": "ee1e80cdeaffb55e1f6c41005c4966b8979b16bb808fa451739e06953d343c13"
+            }
+          },
+          "source": {
+            "upstream": "hexgrad/Kokoro-82M-v1.1-zh",
+            "model_repo": "onnx-community/Kokoro-82M-v1.1-zh-ONNX",
+            "style_url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.1-zh-ONNX/resolve/main/voices/zf_088.bin",
+            "dataset": "LongMaoData (granted permissively for this model)"
+          }
+        },
+        {
+          "name": "zm_037",
+          "engine": "kokoro",
+          "language": "zh",
+          "language_name": "Chinese",
+          "locale": "zh_CN",
+          "gender": "male",
+          "quality": "high",
+          "sample_rate": 24000,
+          "num_speakers": 1,
+          "phoneme_type": "pinyin-zhuyin",
+          "license": "Apache-2.0",
+          "files": {
+            "model": {
+              "name": "kokoro-v1.1-zh-int8.ort",
+              "size": 119691896,
+              "sha256": "cee392c420133f9ccb13f1ba34724dc9ab736a5102c3f87e8a9d8a4d3dbe3211"
+            },
+            "style": {
+              "name": "zm_037.style.bin",
+              "size": 522240,
+              "sha256": "535ec47cb6ed66c203f61ace51eddbc7a13ecaca2458c1d8d5a928fb3db4b315"
+            }
+          },
+          "source": {
+            "upstream": "hexgrad/Kokoro-82M-v1.1-zh",
+            "model_repo": "onnx-community/Kokoro-82M-v1.1-zh-ONNX",
+            "style_url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.1-zh-ONNX/resolve/main/voices/zm_037.bin",
+            "dataset": "LongMaoData (granted permissively for this model)"
+          }
+        },
+        {
+          "name": "zm_082",
+          "engine": "kokoro",
+          "language": "zh",
+          "language_name": "Chinese",
+          "locale": "zh_CN",
+          "gender": "male",
+          "quality": "high",
+          "sample_rate": 24000,
+          "num_speakers": 1,
+          "phoneme_type": "pinyin-zhuyin",
+          "license": "Apache-2.0",
+          "files": {
+            "model": {
+              "name": "kokoro-v1.1-zh-int8.ort",
+              "size": 119691896,
+              "sha256": "cee392c420133f9ccb13f1ba34724dc9ab736a5102c3f87e8a9d8a4d3dbe3211"
+            },
+            "style": {
+              "name": "zm_082.style.bin",
+              "size": 522240,
+              "sha256": "7351d7652d97ec5fcb7632b317d7c4e062fff3cf4ed0246167d3d15e97046c01"
+            }
+          },
+          "source": {
+            "upstream": "hexgrad/Kokoro-82M-v1.1-zh",
+            "model_repo": "onnx-community/Kokoro-82M-v1.1-zh-ONNX",
+            "style_url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.1-zh-ONNX/resolve/main/voices/zm_082.bin",
+            "dataset": "LongMaoData (granted permissively for this model)"
+          }
+        },
+        {
+          "name": "zm_029",
+          "engine": "kokoro",
+          "language": "zh",
+          "language_name": "Chinese",
+          "locale": "zh_CN",
+          "gender": "male",
+          "quality": "high",
+          "sample_rate": 24000,
+          "num_speakers": 1,
+          "phoneme_type": "pinyin-zhuyin",
+          "license": "Apache-2.0",
+          "files": {
+            "model": {
+              "name": "kokoro-v1.1-zh-int8.ort",
+              "size": 119691896,
+              "sha256": "cee392c420133f9ccb13f1ba34724dc9ab736a5102c3f87e8a9d8a4d3dbe3211"
+            },
+            "style": {
+              "name": "zm_029.style.bin",
+              "size": 522240,
+              "sha256": "ff78cb9f64d43fe6179c9479257775bea94dc31eade9362b0c630749025d8ecd"
+            }
+          },
+          "source": {
+            "upstream": "hexgrad/Kokoro-82M-v1.1-zh",
+            "model_repo": "onnx-community/Kokoro-82M-v1.1-zh-ONNX",
+            "style_url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.1-zh-ONNX/resolve/main/voices/zm_029.bin",
+            "dataset": "LongMaoData (granted permissively for this model)"
           }
         }
       ],
