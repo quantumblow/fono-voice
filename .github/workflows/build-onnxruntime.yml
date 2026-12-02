@@ -123,6 +123,12 @@ jobs:
         if: runner.os == 'macOS'
         run: brew install cmake ninja
 
+      # Drop the repo-scoped checkout token before the build script clones
+      # public onnxruntime anonymously from inside this workspace.
+      - name: Drop checkout credentials
+        shell: bash
+        run: git config --local --unset-all 'http.https://github.com/.extraheader' || true
+
       # --- Unix (Linux + macOS): drive the shared build script directly ------
       # The script handles the archive merge per-OS (GNU ar on Linux,
       # libtool -static on macOS) and writes $OUT_DIR/libonnxruntime.a.
